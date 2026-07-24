@@ -1,6 +1,8 @@
+import {useNavigate} from "react-router-dom";
 import "./Auth.css";
 
 function Login(){
+     const navigate = useNavigate();
 
 return(
 
@@ -17,11 +19,13 @@ placeholder="Enter Email"
 
 <input 
 type="password"
-placeholder="Enter Password"
-/>
+placeholder="Enter Password"/>
 
-<button>
-Login
+<button
+  onClick={() => {
+    alert("Login successful!");
+    navigate("/");
+  }} > Login
 </button>
 
 <p>

@@ -1,6 +1,9 @@
+import {useNavigate} from "react-router-dom";
 import "./Auth.css";
 
+
 function Signup(){
+    const navigate = useNavigate();
 
 return(
 
@@ -34,9 +37,13 @@ type="password"
 placeholder="Confirm Password"
 />
 
-
-<button>
-Sign Up
+<button
+  onClick={() => {
+    alert("Account created successfully!");
+    navigate("/login");
+  }}
+>
+  Sign Up
 </button>
 
 
@@ -48,8 +55,6 @@ Already have account?
 
 </div>
 
-)
-
-}
+)}
 
 export default Signup;

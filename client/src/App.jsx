@@ -33,9 +33,23 @@ function App() {
     views: "950K Views • 3 days ago",
     likes:0,
   },
+  {
+    title: "championship volleyball highlights",
+    creator: "sports arena",
+    views: "900K Views • 5 days ago",
+    likes:0,
+  },
+  {
+    title: "Spider-man, comming home",
+    creator: "movies",
+    views: "1.2m Views • 9 days ago",
+    likes:0,
+  },
 ]);
 const filteredVideos = videos.filter((video) =>
-  video.title.toLowerCase().includes(search.toLowerCase())
+  video.title.toLowerCase().includes(search.toLowerCase()) ||
+  video.creator.toLowerCase().includes(search.toLowerCase()) ||
+  video.views.toLowerCase().includes(search.toLowerCase())
 );
 
 const likeVideo = (index) => {
@@ -117,8 +131,14 @@ onClick={() => navigate("/signup")}
       Experience seamless streaming, endless entertainment,
       discover new creators and immersive viewing—all in one platform.
     </p>
-       <button className="get-started" onClick={() => alert("Get Started clicked")}>Get Started</button>
-      <button className="publish-btn"  onClick={() => alert("Publish clicked")}> Publish</button>
+       <button className="get-started" onClick={() => navigate("/signup")}>Get Started</button>
+       <button
+  className="publish-btn"
+  onClick={() => {
+    document.getElementById("upload").scrollIntoView({
+      behavior: "smooth",
+    });
+  }} > Publish </button>
   </div>
 </section>
 
@@ -130,38 +150,39 @@ onClick={() => navigate("/signup")}
 </p>
 <div className="category-grid">
 
-  <div className="category-card">
-    <div className="icon">🎬</div>
+  <div className="category-card" onClick ={() => navigate("/movies")}>
+    <img src = "/movies.jpeg" alt = "Movies" className = "category-image" />
     <h3>Movies</h3>
     <p>Watch blockbuster movies.</p>
   </div>
 
-  <div className="category-card">
-    <div className="icon">📺</div>
+   <div className="category-card" onClick ={() => navigate("/tv shows")}>
+
+   <img src = "/tvshows.jpeg" alt = "Tv Shows" className = "category-image" />
     <h3>TV Shows</h3>
     <p>Popular TV series and dramas.</p>
   </div>
 
-  <div className="category-card">
-    <div className="icon">🎵</div>
+   <div className="category-card" onClick ={() => navigate("/musics")}>
+     <img src = "musics.jpeg" alt = "musics" className = "category-image" />
     <h3>Music</h3>
     <p>Enjoy your favorite songs.</p>
   </div>
 
-  <div className="category-card">
-    <div className="icon">🎮</div>
+  <div className="category-card" onClick ={() => navigate("/gaming")}>
+ <img src ="/gaming.jpeg" alt = "gaming" className = "category-image" />
     <h3>Gaming</h3>
     <p>Latest gaming videos.</p>
   </div>
 
-  <div className="category-card">
-    <div className="icon">📚</div>
+  <div className="category-card" onClick ={() => navigate("/education")}>
+    <img src ="/edu.jpeg" alt = "education" className = "category-image" />
     <h3>Education</h3>
     <p>Learn something new every day.</p>
   </div>
 
-  <div className="category-card">
-    <div className="icon">⚽</div>
+  <div className="category-card" onClick ={() => navigate("/sports")}>
+    <img src ="/sports.jpeg" alt = "sports" className = "category-image" />
     <h3>Sports</h3>
     <p>Watch live and highlights.</p>
   </div>
@@ -174,17 +195,26 @@ onClick={() => navigate("/signup")}
 <h2 className ="section-title">Recommended For You</h2>
 <p className="section-subtitle">Most Watch Today.</p>
 </div>
-<section id="videos" className="videos">
-  {filteredVideos.map((video, index) => (
-    <div className="video-card" key={index}>
-      <h3>{video.title}</h3>
-      <p>{video.creator}</p>
-      <span>{video.views}</span>
-      <button
-      className ="like-btn" onClick={()=> likeVideo(index)} >🤍Like ({video.likes})</button>
-    </div>
-  ))}
-  </section>
+       <section id="videos" className="videos">
+  {filteredVideos.length === 0 ? (
+    <p>No videos found.</p>
+  ) : (
+    filteredVideos.map((video, index) => (
+      <div className="video-card" key={index}>
+        <h3>{video.title}</h3>
+        <p>{video.creator}</p>
+        <span>{video.views}</span>
+        <button
+          className="like-btn"
+          onClick={() => likeVideo(index)}
+        >
+          🤍 Like ({video.likes})
+        </button>
+      </div>
+    ))
+  )}
+</section>
+
 <section id="upload" className="upload-page">
         <div className="upload-container">
           <h1>Upload Your Video</h1>
