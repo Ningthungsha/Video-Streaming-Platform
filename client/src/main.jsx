@@ -10,6 +10,7 @@ Route
 import App from "./App";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
+import Upload from "./pages/Upload";
 
 
 ReactDOM.createRoot(
@@ -26,6 +27,8 @@ document.getElementById("root")
 <Route path="/login" element={<Login/>}/>
 
 <Route path="/signup" element={<Signup/>}/>
+<Route path="/Upload" element={<Upload/>}/>
+
 
 </Routes>
 

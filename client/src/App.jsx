@@ -82,26 +82,26 @@ const handleSearch = () => {
               document.getElementById("home").scrollIntoView ({ 
                 behavior: "smooth"
               });
-            } } >home</a></li>
+            } } >Home</a></li>
             <li> <a href="#category" onClick ={(e) => {
               e.preventDefault();
               document.getElementById("category").scrollIntoView ({ 
                 behavior: "smooth"
               });
             } } > Categories </a></li>
-            <li> <a href="#trending" onClick ={(e) => {
+            <li> <a href="#for you" onClick ={(e) => {
               e.preventDefault();
               document.getElementById("trending").scrollIntoView ({ 
                 behavior: "smooth"
               });
-            } } > Trending </a></li>
+            } } > For You </a></li>
 
-            <li><a href="#Upload" onClick ={(e) => {
-              e.preventDefault();
-              document.getElementById("upload").scrollIntoView ({ 
-                behavior: "smooth"
-              }); 
-            }} >upload</a> </li>
+            <li>
+               <a href="/upload" onClick={(e) => {
+                    e.preventDefault();
+                               navigate("/upload");
+                              }}
+                   > Upload</a> </li>
           </ul>
         </nav>
 
@@ -122,8 +122,8 @@ onClick={() => navigate("/signup")}
 </button>
 </div>
       </header>
-      <section id="home" className="hero">
 
+  <section id="home" className="hero">
   <div className="hero-text">
     <h1>Discover The Future of Streaming</h1>
 
@@ -131,14 +131,12 @@ onClick={() => navigate("/signup")}
       Experience seamless streaming, endless entertainment,
       discover new creators and immersive viewing—all in one platform.
     </p>
+
+    <div className ="hero-buttons">
        <button className="get-started" onClick={() => navigate("/signup")}>Get Started</button>
-       <button
-  className="publish-btn"
-  onClick={() => {
-    document.getElementById("upload").scrollIntoView({
-      behavior: "smooth",
-    });
-  }} > Publish </button>
+       <button className="publish-btn"
+  onClick={() => navigate("/upload")} > Publish </button>
+  </div>
   </div>
 </section>
 
@@ -156,7 +154,7 @@ onClick={() => navigate("/signup")}
     <p>Watch blockbuster movies.</p>
   </div>
 
-   <div className="category-card" onClick ={() => navigate("/tv shows")}>
+   <div className="category-card" onClick ={() => navigate("/tv-shows")}>
 
    <img src = "/tvshows.jpeg" alt = "Tv Shows" className = "category-image" />
     <h3>TV Shows</h3>
@@ -164,7 +162,7 @@ onClick={() => navigate("/signup")}
   </div>
 
    <div className="category-card" onClick ={() => navigate("/musics")}>
-     <img src = "musics.jpeg" alt = "musics" className = "category-image" />
+     <img src = "/musics.jpeg" alt = "musics" className = "category-image" />
     <h3>Music</h3>
     <p>Enjoy your favorite songs.</p>
   </div>
@@ -191,9 +189,9 @@ onClick={() => navigate("/signup")}
 </section>
 
 <section id="trending" className="trending-section">
-<div id="trending" className="Trending Now">
+<div  className="trending-header">
 <h2 className ="section-title">Recommended For You</h2>
-<p className="section-subtitle">Most Watch Today.</p>
+<p className="section-subtitle"> Watch the most popular videos.</p>
 </div>
        <section id="videos" className="videos">
   {filteredVideos.length === 0 ? (
@@ -214,27 +212,6 @@ onClick={() => navigate("/signup")}
     ))
   )}
 </section>
-
-<section id="upload" className="upload-page">
-        <div className="upload-container">
-          <h1>Upload Your Video</h1>
-          <p>Share your content with RoelStream.</p>
-      <form 
-  onSubmit={(e) => {
-    e.preventDefault();
-    alert("Video uploaded successfully!");
-  }}
->
-  <input type="text" placeholder="Enter video title" />
-
-  <textarea placeholder="Write a short description"></textarea>
-
-  <input type="file" />
-
-  <button type="submit">Upload Video</button>
-</form>
-        </div>
-      </section>
 </section>
 <footer>
   <p>© 2026 RoelStream. All Rights Reserved</p>
@@ -243,4 +220,4 @@ onClick={() => navigate("/signup")}
   );
 }
 
-export default App; 
+export default App;
